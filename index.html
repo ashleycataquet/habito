@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hábito</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#F7AFAF">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root {
+      --blush: #F2C6C2;
+      --soft-peach: #F7AFAF;
+      --warm-beige: #EAD7C5;
+      --cream: #FFF4EC;
+      --white: #F9F7F4;
+      --sage: #A3B18A;
+      --brown: #A6786D;
+      --taupe: #D1BFAE;
+      --linen: #FFF4EC;
+      --sand: #EAD7C5;
+      --terracotta: #F7AFAF;
+      --terracotta-dark: #A6786D;
+      --rose: #F2C6C2;
+      --peach: #F7AFAF;
+      --gold: #D1BFAE;
+      --olive: #A3B18A;
+      --olive-dark: #A3B18A;
+      --ink: #A6786D;
+      --muted: #A6786D;
+      --stroke: rgba(209, 191, 174, 0.42);
+      --shadow: 0 22px 55px rgba(166, 120, 109, 0.14);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(242, 198, 194, 0.42), transparent 31%),
+        radial-gradient(circle at 84% 20%, rgba(247, 175, 175, 0.24), transparent 28%),
+        var(--cream);
+      color: var(--brown);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .shell {
+      width: min(100%, 480px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 16px 30px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 4px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--brown);
+      border: 3px solid var(--blush);
+      box-shadow: 0 12px 24px rgba(166, 120, 109, 0.12);
+      flex: 0 0 auto;
+      overflow: hidden;
+    }
+
+    .mark img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-word {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      color: var(--brown);
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 9vw, 3rem);
+      font-weight: 500;
+      line-height: 0.9;
+      text-transform: lowercase;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 7px 0 0;
+      color: var(--brown);
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand-flower {
+      width: 19px;
+      height: 19px;
+      color: var(--rose);
+      flex: 0 0 auto;
+    }
+
+    .date-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.67);
+      color: var(--olive-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sync-card {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 16px;
+      padding: 14px;
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      background: rgba(249, 247, 244, 0.78);
+      box-shadow: 0 14px 32px rgba(166, 120, 109, 0.08);
+    }
+
+    .sync-status {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(242, 198, 194, 0.4) 0 38px, transparent 39px),
+        linear-gradient(145deg, rgba(249, 247, 244, 0.98), rgba(255, 244, 236, 0.94)),
+        linear-gradient(135deg, rgba(242, 198, 194, 0.24), rgba(247, 175, 175, 0.12));
+      border: 1px solid rgba(209, 191, 174, 0.35);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -42px;
+      bottom: -58px;
+      width: 170px;
+      height: 170px;
+      border-radius: 38% 62% 45% 55%;
+      background: rgba(242, 198, 194, 0.2);
+      transform: rotate(-14deg);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      background:
+        radial-gradient(circle at 50% 50%, var(--cream) 0 13%, transparent 14%),
+        radial-gradient(ellipse at 50% 9%, var(--rose) 0 23%, transparent 24%),
+        radial-gradient(ellipse at 88% 34%, var(--rose) 0 23%, transparent 24%),
+        radial-gradient(ellipse at 74% 84%, var(--rose) 0 23%, transparent 24%),
+        radial-gradient(ellipse at 26% 84%, var(--rose) 0 23%, transparent 24%),
+        radial-gradient(ellipse at 12% 34%, var(--rose) 0 23%, transparent 24%);
+      opacity: 0.9;
+    }
+
+    .hero-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 84px;
+      height: 46px;
+      opacity: 0.45;
+      pointer-events: none;
+      color: var(--soft-peach);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--terracotta-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 0;
+      max-width: 310px;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 11vw, 3.25rem);
+      font-weight: 500;
+      line-height: 0.96;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      margin-top: 14px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(242, 198, 194, 0.72), rgba(247, 175, 175, 0.62));
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .progress-wrap {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .ring {
+      --p: 0;
+      display: grid;
+      place-items: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle closest-side, var(--white) 73%, transparent 74%),
+        conic-gradient(var(--terracotta) calc(var(--p) * 1%), rgba(127, 132, 96, 0.2) 0);
+      box-shadow: inset 0 0 0 1px rgba(52, 46, 40, 0.04);
+    }
+
+    .ring strong {
+      font-size: 1.35rem;
+    }
+
+    .progress-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 18px 0;
+      padding: 5px;
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.58);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+    }
+
+    .tab {
+      min-height: 42px;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .tab.active {
+      background: var(--olive);
+      color: var(--white);
+      box-shadow: 0 9px 18px rgba(86, 91, 63, 0.2);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 8px 2px 12px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .habit-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .habit-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin: -2px 2px 12px;
+    }
+
+    .habit {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 84px;
+      padding: 13px;
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.78);
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 12px 30px rgba(87, 62, 43, 0.06);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .habit:active {
+      transform: scale(0.985);
+    }
+
+    .habit.done {
+      border-color: rgba(127, 132, 96, 0.45);
+      background: rgba(242, 232, 220, 0.92);
+    }
+
+    .habit-art {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 253, 248, 0.55), transparent 30%),
+        linear-gradient(145deg, rgba(244, 203, 182, 0.65), rgba(242, 232, 220, 0.98));
+      color: var(--olive-dark);
+      flex: 0 0 auto;
+      transition: 0.16s ease;
+    }
+
+    .habit.done .habit-art {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 253, 248, 0.42), transparent 32%),
+        linear-gradient(145deg, rgba(165, 176, 140, 0.72), rgba(127, 132, 96, 0.92));
+      color: var(--white);
+    }
+
+    .habit-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .habit-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .more-btn {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--brown);
+      border: 1px solid var(--stroke);
+      font-size: 1.3rem;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    .check {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 2px solid rgba(127, 132, 96, 0.46);
+      border-radius: 50%;
+      background: rgba(255, 253, 248, 0.72);
+      color: transparent;
+      font-size: 1rem;
+      font-weight: 900;
+      flex: 0 0 auto;
+      transition: 0.16s ease;
+    }
+
+    .habit.done .check {
+      border-color: var(--terracotta);
+      background: var(--terracotta);
+      color: var(--white);
+      box-shadow: 0 9px 18px rgba(198, 90, 69, 0.2);
+    }
+
+    .habit strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.15;
+    }
+
+    .habit small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .card {
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 248, 0.78);
+      box-shadow: 0 16px 36px rgba(87, 62, 43, 0.07);
+      padding: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .field-note {
+      display: block;
+      margin-top: -3px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 650;
+      line-height: 1.35;
+      text-transform: none;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(91, 72, 56, 0.18);
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 0 13px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(180, 106, 82, 0.12);
+    }
+
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(91, 72, 56, 0.12);
+    }
+
+    .result-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .result-row strong {
+      font-size: 1.6rem;
+      color: var(--terracotta-dark);
+      white-space: nowrap;
+    }
+
+    .cups {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .cup {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 74px;
+      border: 0;
+      background: transparent;
+      color: var(--olive-dark);
+      padding: 0;
+      overflow: visible;
+      transform-origin: center bottom;
+      transition: transform 0.16s ease;
+    }
+
+    .cup:active {
+      transform: scale(0.94);
+    }
+
+    .cup-svg {
+      width: 50px;
+      height: 66px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 14px rgba(87, 62, 43, 0.08));
+    }
+
+    .glass-body {
+      fill: rgba(255, 253, 248, 0.78);
+      stroke: rgba(91, 72, 56, 0.18);
+      stroke-width: 2;
+    }
+
+    .glass-shine {
+      fill: rgba(255, 255, 255, 0.42);
+    }
+
+    .water-fill {
+      fill: rgba(127, 132, 96, 0.72);
+      transform: translateY(100%);
+      transform-origin: 50% 100%;
+      transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
+
+    .water-wave {
+      fill: rgba(143, 176, 177, 0.42);
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .cup.filled .glass-body {
+      stroke: rgba(86, 91, 63, 0.38);
+    }
+
+    .cup.filled .water-fill {
+      transform: translateY(0);
+      animation: waterRise 0.58s cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
+
+    .cup.filled .water-wave {
+      opacity: 1;
+      animation: waveFloat 1.5s ease-in-out infinite;
+    }
+
+    .cup-number {
+      font-size: 13px;
+      font-weight: 900;
+      fill: currentColor;
+    }
+
+    .cup.filled .cup-number {
+      fill: var(--white);
+    }
+
+    @keyframes waterRise {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes waveFloat {
+      0%, 100% {
+        transform: translateX(-1px);
+      }
+      50% {
+        transform: translateX(2px);
+      }
+    }
+
+    .cup::before,
+    .cup span {
+      display: none;
+    }
+
+    /*
+      Legacy selectors kept intentionally empty so older browser focus markers
+      still target the same cup buttons after the visual switch to SVG.
+    */
+    .cup.filled {
+      color: var(--olive-dark);
+    }
+
+    .protein-action {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      border-radius: 16px;
+      background: var(--terracotta);
+      color: var(--white);
+      font-weight: 900;
+      box-shadow: 0 14px 25px rgba(180, 106, 82, 0.22);
+    }
+
+    .protein-action.done {
+      background: var(--olive);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      min-height: 118px;
+      padding: 15px;
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      background: rgba(255, 253, 248, 0.78);
+      box-shadow: 0 16px 36px rgba(87, 62, 43, 0.06);
+    }
+
+    .stat.full {
+      grid-column: 1 / -1;
+      min-height: 104px;
+      background: linear-gradient(135deg, rgba(180, 106, 82, 0.13), rgba(127, 132, 96, 0.14)), rgba(255, 253, 248, 0.8);
+    }
+
+    .stat p {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.82rem;
+      line-height: 1;
+      color: var(--olive-dark);
+    }
+
+    .stat small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .empty {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .habit-shell {
+      position: relative;
+      overflow: visible;
+      border-radius: 24px;
+      background: transparent;
+    }
+
+    .habit-menu {
+      position: absolute;
+      top: 56px;
+      right: 10px;
+      display: none;
+      min-width: 184px;
+      padding: 8px;
+      border-radius: 20px;
+      background: var(--white);
+      border: 1px solid var(--stroke);
+      box-shadow: 0 18px 42px rgba(166, 120, 109, 0.16);
+      z-index: 8;
+    }
+
+    .habit-shell.menu-open .habit-menu {
+      display: grid;
+      gap: 4px;
+    }
+
+    .habit-action {
+      min-height: 42px;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--brown);
+      font-size: 0.84rem;
+      font-weight: 850;
+      text-align: left;
+      padding: 0 12px;
+    }
+
+    .habit-action:hover {
+      background: var(--cream);
+    }
+
+    .habit {
+      position: relative;
+      z-index: 1;
+      touch-action: pan-y;
+    }
+
+    .alarm-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(242, 198, 194, 0.38);
+      color: var(--brown);
+      font-size: 0.68rem;
+      font-weight: 850;
+    }
+
+    .water-card {
+      text-align: center;
+    }
+
+    .water-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .water-metrics div {
+      min-height: 74px;
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      background: rgba(255, 244, 236, 0.58);
+      padding: 12px;
+      text-align: left;
+    }
+
+    .water-metrics span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .water-metrics strong {
+      display: block;
+      margin-top: 7px;
+      color: var(--brown);
+      font-size: 1.18rem;
+    }
+
+    .bottle-button {
+      display: grid;
+      justify-items: center;
+      width: 100%;
+      background: transparent;
+      padding: 4px 0 12px;
+    }
+
+    .bottle-cap {
+      width: 66px;
+      height: 34px;
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(135deg, var(--soft-peach), var(--blush));
+      box-shadow: 0 10px 22px rgba(247, 175, 175, 0.32);
+      position: relative;
+      z-index: 2;
+    }
+
+    .bottle {
+      position: relative;
+      width: 132px;
+      height: 268px;
+      margin-top: -4px;
+      border: 2px solid rgba(166, 120, 109, 0.22);
+      border-radius: 42px 42px 28px 28px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent 28%),
+        rgba(249, 247, 244, 0.82);
+      box-shadow: inset 0 0 0 8px rgba(255, 244, 236, 0.5), 0 24px 50px rgba(166, 120, 109, 0.14);
+    }
+
+    .bottle.compact {
+      width: 104px;
+      height: 210px;
+      border-radius: 34px 34px 24px 24px;
+    }
+
+    .bottle-liquid {
+      position: absolute;
+      inset: auto 0 0;
+      height: 0%;
+      background: linear-gradient(180deg, rgba(247, 175, 175, 0.78), rgba(242, 198, 194, 0.95));
+      transition: height 0.55s cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
+
+    .bottle-liquid::before {
+      content: "";
+      position: absolute;
+      left: -16%;
+      top: -14px;
+      width: 132%;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 244, 236, 0.35);
+      animation: waterSway 2.8s ease-in-out infinite;
+    }
+
+    .bubble {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      animation: bubbleRise 3.2s ease-in-out infinite;
+    }
+
+    .bubble.one { left: 26px; bottom: 34px; }
+    .bubble.two { right: 24px; bottom: 92px; animation-delay: 0.7s; }
+    .bubble.three { left: 60px; bottom: 150px; animation-delay: 1.2s; }
+
+    .bottle-text {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 3px;
+      color: var(--brown);
+      z-index: 2;
+    }
+
+    .bottle-text strong {
+      font-size: 1.38rem;
+    }
+
+    .bottle-text span,
+    .bottle-text small {
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .water-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 6px;
+    }
+
+    .soft-button {
+      min-height: 48px;
+      border-radius: 999px;
+      background: rgba(255, 244, 236, 0.76);
+      color: var(--brown);
+      border: 1px solid var(--stroke);
+      font-weight: 900;
+    }
+
+    .soft-button.primary {
+      background: linear-gradient(135deg, var(--soft-peach), var(--blush));
+      color: var(--white);
+      border: 0;
+      box-shadow: 0 16px 28px rgba(247, 175, 175, 0.32);
+    }
+
+    .soft-button.wide {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .cup-svg {
+      width: 46px;
+      height: 58px;
+    }
+
+    .water-fill {
+      fill: rgba(247, 175, 175, 0.86);
+    }
+
+    .water-wave {
+      fill: rgba(242, 198, 194, 0.65);
+    }
+
+    .cup-number {
+      fill: var(--brown);
+    }
+
+    .cup.filled .cup-number {
+      fill: var(--white);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: end center;
+      padding: 18px;
+      background: rgba(81, 58, 52, 0.28);
+      backdrop-filter: blur(10px);
+      z-index: 40;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: min(100%, 430px);
+      max-height: 88vh;
+      overflow: auto;
+      border-radius: 30px;
+      background: var(--white);
+      border: 1px solid rgba(209, 191, 174, 0.48);
+      box-shadow: 0 28px 70px rgba(81, 58, 52, 0.22);
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-card h3 {
+      margin: 0 42px 16px 0;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: var(--brown);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--brown);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .modal-bottle {
+      display: grid;
+      justify-items: center;
+      margin: 4px 0 16px;
+    }
+
+    .preset-grid,
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .preset,
+    .day-pill {
+      min-height: 42px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--brown);
+      border: 1px solid var(--stroke);
+      font-weight: 850;
+    }
+
+    .preset.active,
+    .day-pill.active {
+      background: var(--sage);
+      color: var(--white);
+      border-color: transparent;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 54px;
+      padding: 0 12px;
+      border-radius: 18px;
+      background: var(--cream);
+      text-transform: none;
+      font-size: 0.92rem;
+    }
+
+    .toggle-row input {
+      width: 22px;
+      min-height: 22px;
+      accent-color: var(--sage);
+    }
+
+    .modal-subtitle,
+    .notice {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .notice {
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: rgba(242, 198, 194, 0.22);
+    }
+
+    .icon-preview {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      background: var(--cream);
+      border: 1px solid var(--stroke);
+      color: var(--brown);
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .icon-choice {
+      display: grid;
+      place-items: center;
+      min-height: 52px;
+      border-radius: 18px;
+      background: var(--cream);
+      color: var(--brown);
+      border: 1px solid transparent;
+    }
+
+    .icon-choice.active {
+      background: var(--blush);
+      border-color: var(--soft-peach);
+    }
+
+    .icon-choice svg,
+    .icon-preview svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    .confetti i {
+      position: absolute;
+      top: -20px;
+      width: 8px;
+      height: 14px;
+      border-radius: 3px;
+      background: #D1BFAE;
+      animation: confettiFall 1.8s ease-in forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes waterSway {
+      0%, 100% { transform: translateX(-4px); }
+      50% { transform: translateX(5px); }
+    }
+
+    @keyframes bubbleRise {
+      0%, 100% { transform: translateY(0); opacity: 0.28; }
+      50% { transform: translateY(-18px); opacity: 0.72; }
+    }
+
+    @media (min-width: 430px) {
+      .shell {
+        padding-inline: 20px;
+      }
+
+      .form-grid.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+      }
+
+      .logo-word {
+        font-size: 1.55rem;
+      }
+
+      .brand p {
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+      }
+
+      .date-pill {
+        padding-inline: 10px;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <img src="habito-logo.png" alt="">
+        </div>
+        <div>
+          <div class="logo-word">
+            hábito
+            <svg class="brand-flower" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.8c2 2.9 1.8 5 .1 6.2 2.3-1.2 4.3-.6 6.1 2.4-3.4 1-5.3.2-6.2-1.8.4 2.5-.8 4.2-4.1 5.2-.2-3.5.9-5.2 3.1-5.8-2.5-.2-3.9-1.7-4.1-5.2 3.3 1 4.5 2.8 4.1 5.2C9.5 7.4 10 5.3 12 2.8Z"/>
+            </svg>
+          </div>
+          <p>Ejecuta · Enfoca · Evoluciona</p>
+        </div>
+      </div>
+      <div class="date-pill" id="dateLabel"></div>
+    </header>
+
+    <section class="sync-card" aria-label="Sincronización">
+      <button class="soft-button primary wide" id="syncSheetsBtn" type="button">Sincronizar con Google Sheets</button>
+      <div class="sync-status" id="syncStatus">Guardado en este dispositivo</div>
+    </section>
+
+    <section class="hero" aria-label="Progreso diario">
+      <svg class="hero-line" viewBox="0 0 480 80" aria-hidden="true">
+        <path d="M-20 44C46 8 104 8 169 39s126 31 190-3 104-30 141 1" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">Hoy</p>
+        <h2>Tu rutina con calma y enfoque.</h2>
+        <div class="brand-chip">Hoy es tu mejor proyecto</div>
+        <div class="progress-wrap">
+          <div class="ring" id="progressRing"><strong id="dailyPercent">0%</strong></div>
+          <div class="progress-copy">
+            <p><strong id="doneCount">0</strong> de <strong id="totalHabits">7</strong> hábitos completados.</p>
+            <p id="dailyMessage">Empieza con una acción pequeña.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="habits">Hábitos</button>
+      <button class="tab" data-tab="water">Agua</button>
+      <button class="tab" data-tab="protein">Proteína</button>
+      <button class="tab" data-tab="stats">Stats</button>
+    </nav>
+
+    <section class="panel active" id="habits">
+      <div class="section-head">
+        <h3>Hábitos diarios</h3>
+        <span id="habitSummary">0/7</span>
+      </div>
+      <div class="habit-toolbar">
+        <button class="soft-button primary" id="newHabitBtn" type="button">+ Nuevo hábito</button>
+      </div>
+      <div class="habit-list" id="habitList"></div>
+    </section>
+
+    <section class="panel" id="water">
+      <div class="section-head">
+        <h3>Agua</h3>
+        <span id="waterSummary">0 de 8 vasos</span>
+      </div>
+      <div class="water-card card">
+        <div class="water-metrics">
+          <div><span>Meta diaria</span><strong id="waterGoalMl">1896 ml</strong></div>
+          <div><span>Tomada</span><strong id="waterTakenMl">0 ml</strong></div>
+          <div><span>Restante</span><strong id="waterLeftMl">1896 ml</strong></div>
+          <div><span>Progreso</span><strong id="waterPercent">0%</strong></div>
+        </div>
+
+        <button class="bottle-button" id="openWaterModal" type="button" aria-label="Abrir registro de agua">
+          <div class="bottle-cap"></div>
+          <div class="bottle">
+            <div class="bottle-liquid" id="bottleLiquid"></div>
+            <div class="bubble one"></div>
+            <div class="bubble two"></div>
+            <div class="bubble three"></div>
+            <div class="bottle-text">
+              <strong id="bottleLeft">1896 ml</strong>
+              <span>restantes</span>
+              <small id="bottleTaken">0 ml tomados</small>
+            </div>
+          </div>
+        </button>
+
+        <div class="water-actions">
+          <button class="soft-button primary" id="addWaterBtn" type="button">Añadir agua</button>
+          <button class="soft-button" id="waterGoalBtn" type="button">Meta de agua</button>
+        </div>
+
+        <div class="cups" id="cups"></div>
+        <p class="empty" id="waterNote">Cada vasito cuenta como 8 oz (237 ml).</p>
+      </div>
+    </section>
+
+    <section class="panel" id="protein">
+      <div class="section-head">
+        <h3>Proteína</h3>
+        <span id="proteinSummary">Pendiente</span>
+      </div>
+      <div class="card">
+        <div class="form-grid two">
+          <label>
+            Peso actual en libras
+            <input id="proteinWeight" type="number" inputmode="decimal" min="1" placeholder="Ej. 150">
+            <span class="field-note">La recomendación se calcula con tu peso actual. Si tu profesional te dio una meta específica, puedes usar tu peso deseado como referencia.</span>
+          </label>
+          <label>
+            Meta
+            <select id="proteinGoal">
+              <option value="maintain">Mantener</option>
+              <option value="gain">Ganar músculo</option>
+              <option value="recomp">Recomposición</option>
+            </select>
+          </label>
+        </div>
+        <div class="result-row">
+          <p>Recomendación</p>
+          <strong id="proteinGrams">0 g</strong>
+        </div>
+        <button class="protein-action" id="proteinDone">Cumplí hoy</button>
+      </div>
+    </section>
+
+    <section class="panel" id="stats">
+      <div class="section-head">
+        <h3>Estadísticas</h3>
+        <span id="historyDays">0 días</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <p>Hábitos semanal</p>
+          <strong id="weeklyHabits">0%</strong>
+          <small>Promedio de los últimos 7 días.</small>
+        </div>
+        <div class="stat">
+          <p>Hábitos mensual</p>
+          <strong id="monthlyHabits">0%</strong>
+          <small>Promedio de los últimos 30 días.</small>
+        </div>
+        <div class="stat">
+          <p>Vasos semanal</p>
+          <strong id="weeklyWater">0</strong>
+          <small>Promedio diario de agua.</small>
+        </div>
+        <div class="stat">
+          <p>Proteína</p>
+          <strong id="proteinDays">0</strong>
+          <small>Días cumplidos este mes.</small>
+        </div>
+        <div class="stat full">
+          <p>Racha de días completos</p>
+          <strong id="streakDays">0 días</strong>
+          <small>Cuenta días con hábitos al 100%, agua completa y proteína cumplida.</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="waterModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="waterModalTitle">
+        <button class="modal-close" data-close-modal="waterModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="waterModalTitle">Añadir agua</h3>
+        <div class="modal-bottle">
+          <div class="bottle-cap"></div>
+          <div class="bottle compact">
+            <div class="bottle-liquid" id="modalBottleLiquid"></div>
+            <div class="bubble one"></div>
+            <div class="bubble two"></div>
+            <div class="bottle-text">
+              <strong id="modalBottleLeft">0 ml</strong>
+              <span>restantes</span>
+            </div>
+          </div>
+        </div>
+        <label>
+          Cantidad
+          <select id="waterAddAmount">
+            <option value="1">1 vaso = 237 ml</option>
+            <option value="2">2 vasos = 473 ml</option>
+            <option value="3">3 vasos = 710 ml</option>
+            <option value="4">4 vasos = 946 ml</option>
+          </select>
+        </label>
+        <button class="soft-button primary wide" id="confirmAddWater" type="button">Añadir</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="goalModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+        <button class="modal-close" data-close-modal="goalModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="goalModalTitle">Meta de agua</h3>
+        <label>
+          Vasos de 8 oz al día
+          <input id="waterGoalCupsInput" type="number" min="1" max="30" inputmode="numeric">
+          <span class="field-note" id="waterGoalPreview">8 vasos de 8 oz (1896 ml)</span>
+        </label>
+        <div class="preset-grid" id="waterPresets"></div>
+        <button class="soft-button primary wide" id="saveWaterGoal" type="button">Guardar meta</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="alarmModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="alarmModalTitle">
+        <button class="modal-close" data-close-modal="alarmModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="alarmModalTitle">Alarma</h3>
+        <p class="modal-subtitle" id="alarmHabitName"></p>
+        <label class="toggle-row">
+          <span>Activar alarma</span>
+          <input id="alarmEnabled" type="checkbox">
+        </label>
+        <label>
+          Hora
+          <input id="alarmTime" type="time" value="08:00">
+        </label>
+        <div class="day-grid" id="alarmDays"></div>
+        <p class="notice" id="notificationNotice">Tu alarma queda guardada. Las notificaciones dependen del permiso del navegador.</p>
+        <button class="soft-button primary wide" id="saveAlarm" type="button">Guardar alarma</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="habitModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+        <button class="modal-close" data-close-modal="habitModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="habitModalTitle">Nuevo hábito</h3>
+        <div class="icon-preview" id="habitIconPreview"></div>
+        <label>
+          Nombre del hábito
+          <input id="habitNameInput" type="text" placeholder="Ej. Leer 15 min">
+        </label>
+        <label>
+          Categoría
+          <input id="habitCategoryInput" type="text" placeholder="Ej. Crecimiento">
+        </label>
+        <label>
+          Icono
+          <div class="icon-grid" id="habitIconGrid"></div>
+        </label>
+        <label class="toggle-row">
+          <span>Alarma opcional</span>
+          <input id="habitAlarmEnabled" type="checkbox">
+        </label>
+        <label>
+          Hora
+          <input id="habitAlarmTime" type="time" value="08:00">
+        </label>
+        <div class="day-grid" id="habitDays"></div>
+        <button class="soft-button primary wide" id="saveHabitBtn" type="button">Guardar</button>
+        <button class="soft-button wide" data-close-modal="habitModal" type="button">Cancelar</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const iconLibrary = {
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      meditation: '<path d="M12 4c2.5 2.1 3.8 4.2 3.8 6.2a3.8 3.8 0 0 1-7.6 0C8.2 8.2 9.5 6.1 12 4Z"/><path d="M6 19c1.8-2 3.8-3 6-3s4.2 1 6 3"/><path d="M9.8 11c1.1 1.1 3.3 1.1 4.4 0"/>',
+      book: '<path d="M6.8 5.5h6.7a3.2 3.2 0 0 1 3.2 3.2v9.8h-6.7a3.2 3.2 0 0 1-3.2-3.2V5.5Z"/><path d="M10 9h4M10 12h4M10 15h3"/>',
+      dumbbell: '<path d="M6 10h12M8 8v8M16 8v8M4 12.5v1M20 12.5v1"/><circle cx="5.5" cy="13" r="1"/><circle cx="18.5" cy="13" r="1"/>',
+      sparkle: '<path d="M12 4c.8 3 2.3 4.5 5.2 5.2-2.9.8-4.4 2.3-5.2 5.2-.8-2.9-2.3-4.4-5.2-5.2C9.7 8.5 11.2 7 12 4Z"/><path d="M18 15l.7 1.7 1.7.7-1.7.7L18 20l-.7-1.9-1.7-.7 1.7-.7L18 15Z"/>',
+      bowl: '<path d="M6 10h12l-1.2 8H7.2L6 10Z"/><path d="M8 7.5c1.5-1 2.8-1 4 0 1.2-1 2.6-1 4 0"/><path d="M8.8 13h6.4"/>',
+      cup: '<path d="M7 6h10v5.2a5 5 0 0 1-10 0V6Z"/><path d="M5 19h14M10 15.7V19M14 15.7V19"/><path d="M17 8.5h2a2 2 0 0 1 0 4h-2"/>',
+      drop: '<path d="M12 3.8s5.2 5.4 5.2 9.5a5.2 5.2 0 0 1-10.4 0C6.8 9.2 12 3.8 12 3.8Z"/>',
+      bottle: '<path d="M9.5 7h5v2.4l1.5 1.8v7.3a2.2 2.2 0 0 1-2.2 2.2h-3.6A2.2 2.2 0 0 1 8 18.5v-7.3l1.5-1.8V7Z"/><path d="M10 4.5h4M8 14h8"/>',
+      heart: '<path d="M12 20s-7-4.2-7-10a3.8 3.8 0 0 1 6.8-2.3A3.8 3.8 0 0 1 18.6 10C18.6 15.8 12 20 12 20Z"/>',
+      walk: '<path d="M13 5.2a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/><path d="M10.7 8l-1.2 4 3.3 1.7M12.8 9.2l2.2 2.1M10.5 13.2l-2.1 5.3M13.2 14l2.5 4.5"/>',
+      moon: '<path d="M17.5 16.8A7 7 0 0 1 8 7.3 7.2 7.2 0 1 0 17.5 16.8Z"/><path d="M18.5 6l.5 1 .9.4-.9.4-.5 1-.4-1-.9-.4.9-.4.4-1Z"/>',
+      target: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5 20 4M19 4h1v1"/>',
+      notebook: '<path d="M8 5.5h8.5v13H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><path d="M9.5 9h4M9.5 12h4M9.5 15h3M6 8h-1M6 12h-1M6 16h-1"/>',
+      branch: '<path d="M6 19c5-4 8.2-8.5 10-14"/><path d="M10 14c-2.8-.3-4.4-1.5-5-3.8M13.5 10c2.6-.1 4.4-1.3 5.3-3.6"/>',
+      check: '<circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.1 2.1 4.8-5"/>',
+      calendar: '<path d="M6 6.5h12v12H6z"/><path d="M8.5 4.5v4M15.5 4.5v4M6 10h12"/>',
+      clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.8v4.5l3 1.8"/>',
+      bell: '<path d="M7 17h10l-1.2-1.8V11a3.8 3.8 0 0 0-7.6 0v4.2L7 17Z"/><path d="M10 19a2.3 2.3 0 0 0 4 0"/>',
+      chart: '<path d="M5 18h14"/><path d="M7 15l3-3 3 2 4-6"/><path d="M7 15v3M10 12v6M13 14v4M17 8v10"/>',
+      laptop: '<path d="M7 7h10v7H7z"/><path d="M5 18h14l-2-4H7l-2 4Z"/>',
+      list: '<path d="M8 7h10M8 12h10M8 17h10"/><path d="M5 7h.1M5 12h.1M5 17h.1"/>',
+      home: '<path d="M5 11.5 12 6l7 5.5V19H7v-7.5Z"/><path d="M10 19v-5h4v5"/>',
+      coin: '<circle cx="12" cy="12" r="7"/><path d="M12 8v8M14.2 9.2c-1.7-.8-4.2-.3-4.2 1.3 0 2.2 4.4 1 4.4 3.2 0 1.6-2.5 2.1-4.5 1.2"/>',
+      flower: '<path d="M12 4c1.6 2.2 1.4 3.8.1 4.8 1.9-.9 3.4-.4 4.8 1.9-2.6.8-4.1.1-4.8-1.4.3 2-.6 3.3-3.2 4.1-.1-2.7.7-4.1 2.4-4.5-2-.2-3.1-1.4-3.2-4.1 2.6.8 3.5 2.1 3.2 4.1C10.1 7.8 10.5 6.2 12 4Z"/>',
+      cloud: '<path d="M9.6 17.5h7.5a4 4 0 0 0 .4-8 5.2 5.2 0 0 0-9.8-1.6A4.8 4.8 0 0 0 9.6 17.5Z"/><path d="M10 13c.8.8 2.8.8 3.6 0"/>',
+      candle: '<path d="M9 10h6v9H9z"/><path d="M12 4s2.2 2.1 2.2 3.8A2.2 2.2 0 0 1 12 10a2.2 2.2 0 0 1-2.2-2.2C9.8 6.1 12 4 12 4Z"/>',
+      leaf: '<path d="M5.5 15.8C7.5 8.5 13 5 19 5c0 6-3.5 11.5-10.8 13.5"/><path d="M5 19c3.2-4.8 7.4-8 12.5-10"/>',
+      pencil: '<path d="M5 18.5l1.1-4.2L16.4 4l3.1 3.1L9.2 17.4 5 18.5Z"/><path d="M14.5 5.9l3.1 3.1"/>'
+    };
+
+    const defaultHabitDefs = [
+      { id: "levantarme", name: "Levantarme", icon: "sun", category: "Inicio con intención" },
+      { id: "meditar", name: "Meditar", icon: "meditation", category: "Calma mental" },
+      { id: "leer", name: "Leer", icon: "book", category: "Crecimiento personal" },
+      { id: "gym", name: "Gym", icon: "dumbbell", category: "Movimiento" },
+      { id: "destreza", name: "Desarrollar Destreza", icon: "sparkle", category: "Aprendizaje aplicado" },
+      { id: "almorzar", name: "Almorzar", icon: "bowl", category: "Nutrición" },
+      { id: "cenar", name: "Cenar", icon: "cup", category: "Cierre del día" }
+    ];
+
+    const motivationMessages = [
+      "Primer paso listo. Sigue suave.",
+      "Respira. Ya ganaste claridad.",
+      "Tu mente agradece este ratito.",
+      "Movimiento hecho. Qué poder.",
+      "Aprendizaje sumado. Vas creciendo.",
+      "Nutrición marcada. Bien por ti.",
+      "Cierre cumplido. Descansa en paz."
+    ];
+
+    const proteinMultipliers = {
+      maintain: 0.8,
+      gain: 1,
+      recomp: 0.9
+    };
+
+    const storageKey = "ritualDiarioData";
+    const API_URL = "https://script.google.com/macros/s/AKfycbx2iCSAn8gAfo4oHiTCsvE7DfS6dS5BVsvGXzstggIFHqQSUosbrugXgyvdNEoIR5J6ww/exec";
+    const USER_ID = "ashley";
+    const todayKey = toKey(new Date());
+    const mlPerCup = 237;
+    const dayLabels = ["L", "M", "X", "J", "V", "S", "D"];
+    const dayNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    let data = loadData();
+    let lastMotivation = "";
+    let activeAlarmHabit = "";
+    let editingHabitId = "";
+    let selectedHabitIcon = "sun";
+    let previousHabitPercent = 0;
+
+    const els = {
+      dateLabel: document.getElementById("dateLabel"),
+      dailyPercent: document.getElementById("dailyPercent"),
+      doneCount: document.getElementById("doneCount"),
+      totalHabits: document.getElementById("totalHabits"),
+      dailyMessage: document.getElementById("dailyMessage"),
+      progressRing: document.getElementById("progressRing"),
+      habitSummary: document.getElementById("habitSummary"),
+      habitList: document.getElementById("habitList"),
+      newHabitBtn: document.getElementById("newHabitBtn"),
+      habitModalTitle: document.getElementById("habitModalTitle"),
+      habitIconPreview: document.getElementById("habitIconPreview"),
+      habitNameInput: document.getElementById("habitNameInput"),
+      habitCategoryInput: document.getElementById("habitCategoryInput"),
+      habitIconGrid: document.getElementById("habitIconGrid"),
+      habitAlarmEnabled: document.getElementById("habitAlarmEnabled"),
+      habitAlarmTime: document.getElementById("habitAlarmTime"),
+      habitDays: document.getElementById("habitDays"),
+      saveHabitBtn: document.getElementById("saveHabitBtn"),
+      syncSheetsBtn: document.getElementById("syncSheetsBtn"),
+      syncStatus: document.getElementById("syncStatus"),
+      waterSummary: document.getElementById("waterSummary"),
+      waterGoalMl: document.getElementById("waterGoalMl"),
+      waterTakenMl: document.getElementById("waterTakenMl"),
+      waterLeftMl: document.getElementById("waterLeftMl"),
+      waterPercent: document.getElementById("waterPercent"),
+      bottleLiquid: document.getElementById("bottleLiquid"),
+      bottleLeft: document.getElementById("bottleLeft"),
+      bottleTaken: document.getElementById("bottleTaken"),
+      modalBottleLiquid: document.getElementById("modalBottleLiquid"),
+      modalBottleLeft: document.getElementById("modalBottleLeft"),
+      waterAddAmount: document.getElementById("waterAddAmount"),
+      waterGoalCupsInput: document.getElementById("waterGoalCupsInput"),
+      waterGoalPreview: document.getElementById("waterGoalPreview"),
+      waterPresets: document.getElementById("waterPresets"),
+      cups: document.getElementById("cups"),
+      waterNote: document.getElementById("waterNote"),
+      addWaterBtn: document.getElementById("addWaterBtn"),
+      openWaterModal: document.getElementById("openWaterModal"),
+      waterGoalBtn: document.getElementById("waterGoalBtn"),
+      confirmAddWater: document.getElementById("confirmAddWater"),
+      saveWaterGoal: document.getElementById("saveWaterGoal"),
+      alarmModal: document.getElementById("alarmModal"),
+      alarmHabitName: document.getElementById("alarmHabitName"),
+      alarmEnabled: document.getElementById("alarmEnabled"),
+      alarmTime: document.getElementById("alarmTime"),
+      alarmDays: document.getElementById("alarmDays"),
+      saveAlarm: document.getElementById("saveAlarm"),
+      notificationNotice: document.getElementById("notificationNotice"),
+      proteinWeight: document.getElementById("proteinWeight"),
+      proteinGoal: document.getElementById("proteinGoal"),
+      proteinGrams: document.getElementById("proteinGrams"),
+      proteinDone: document.getElementById("proteinDone"),
+      proteinSummary: document.getElementById("proteinSummary"),
+      weeklyHabits: document.getElementById("weeklyHabits"),
+      monthlyHabits: document.getElementById("monthlyHabits"),
+      weeklyWater: document.getElementById("weeklyWater"),
+      proteinDays: document.getElementById("proteinDays"),
+      streakDays: document.getElementById("streakDays"),
+      historyDays: document.getElementById("historyDays")
+    };
+
+    function toKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function addDays(date, amount) {
+      const next = new Date(date);
+      next.setDate(next.getDate() + amount);
+      return next;
+    }
+
+    function blankDay() {
+      return {
+        habits: {},
+        completedHabits: {},
+        waterCups: 0,
+        proteinWeight: "",
+        proteinGoal: "maintain",
+        proteinDone: false
+      };
+    }
+
+    function getDay(key = todayKey) {
+      if (!data.days[key]) {
+        data.days[key] = blankDay();
+      }
+      ensureHabitsData();
+      migrateHabitNames(data.days[key]);
+      return data.days[key];
+    }
+
+    function ensureHabitsData() {
+      data.habitsList = Array.isArray(data.habitsList) && data.habitsList.length
+        ? data.habitsList
+        : defaultHabitDefs.map((habit) => ({
+          ...habit,
+          reminder: { enabled: false, time: "08:00", days: [] },
+          createdAt: new Date().toISOString()
+        }));
+      data.habitsList.forEach((habit) => {
+        habit.reminder = habit.reminder || { enabled: false, time: "08:00", days: [] };
+        habit.icon = habit.icon || "check";
+        habit.category = habit.category || "";
+      });
+    }
+
+    function habitDefs() {
+      ensureHabitsData();
+      return data.habitsList;
+    }
+
+    function migrateHabitNames(day) {
+      if (!day.habits) {
+        day.habits = {};
+      }
+      if (!day.completedHabits) {
+        day.completedHabits = {};
+      }
+      if (!day.alarms) {
+        day.alarms = {};
+      }
+      if (!day.waterGoalCups) {
+        day.waterGoalCups = data.waterGoalCups || 8;
+      }
+      if (day.habits["Ir al gym"] && !day.habits.Gym) {
+        day.habits.Gym = true;
+      }
+      if (day.habits["Desarrollar destrezas de AI"] && !day.habits["Desarrollar Destreza"]) {
+        day.habits["Desarrollar Destreza"] = true;
+      }
+      data.alarms = { ...(data.alarms || {}), ...(day.alarms || {}) };
+      habitDefs().forEach((habit) => {
+        if (day.habits[habit.name] && !day.completedHabits[habit.id]) {
+          day.completedHabits[habit.id] = true;
+        }
+        if (data.alarms[habit.name] && !habit.reminder.enabled) {
+          const oldAlarm = data.alarms[habit.name];
+          habit.reminder = {
+            enabled: oldAlarm.enabled,
+            time: oldAlarm.time || "08:00",
+            days: (oldAlarm.days || []).map((item) => typeof item === "number" ? dayLabels[item] : item)
+          };
+        }
+      });
+    }
+
+    function loadData() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey));
+        if (stored && stored.days) {
+          stored.waterGoalCups = stored.waterGoalCups || 8;
+          stored.alarms = stored.alarms || {};
+          stored.habitsList = stored.habitsList || null;
+          stored.pendingSync = stored.pendingSync ?? false;
+          stored.lastSyncAt = stored.lastSyncAt || "";
+          stored.waterEntries = stored.waterEntries || [];
+          stored.habitCompletionTimes = stored.habitCompletionTimes || {};
+          return stored;
+        }
+      } catch (error) {
+        console.warn("No se pudo leer localStorage", error);
+      }
+      return { days: {}, waterGoalCups: 8, alarms: {}, habitsList: null, pendingSync: false, lastSyncAt: "", waterEntries: [], habitCompletionTimes: {} };
+    }
+
+    function saveData() {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+    }
+
+    function markPendingSync() {
+      data.pendingSync = true;
+      updateSyncStatus("Pendiente de sincronizar");
+    }
+
+    function updateSyncStatus(message) {
+      if (els.syncStatus) {
+        els.syncStatus.textContent = message;
+      }
+    }
+
+    function waterGoalCups(day) {
+      return Math.max(1, Number(data.waterGoalCups || day.waterGoalCups) || 8);
+    }
+
+    function waterGoalMl(day) {
+      return waterGoalCups(day) * mlPerCup;
+    }
+
+    function waterTakenMl(day) {
+      return Math.min(Number(day.waterCups) || 0, waterGoalCups(day)) * mlPerCup;
+    }
+
+    function formatMl(value) {
+      return `${Math.max(0, Math.round(value))} ml`;
+    }
+
+    function proteinGoalGrams(day) {
+      const weight = Number(day.proteinWeight);
+      const multiplier = proteinMultipliers[day.proteinGoal] || proteinMultipliers.maintain;
+      return weight > 0 ? Math.round(weight * multiplier) : 0;
+    }
+
+    function habitPercent(day) {
+      const list = habitDefs();
+      const done = list.filter((habit) => day.completedHabits?.[habit.id]).length;
+      return list.length ? Math.round((done / list.length) * 100) : 0;
+    }
+
+    function isCompleteDay(day) {
+      const waterGoal = waterGoalCups(day);
+      return habitPercent(day) === 100 && waterGoal > 0 && day.waterCups >= waterGoal && day.proteinDone;
+    }
+
+    function averageHabitPercent(daysBack) {
+      let total = 0;
+      for (let index = 0; index < daysBack; index += 1) {
+        const key = toKey(addDays(new Date(), -index));
+        total += habitPercent(data.days[key] || blankDay());
+      }
+      return Math.round(total / daysBack);
+    }
+
+    function averageWaterCups(daysBack) {
+      let total = 0;
+      for (let index = 0; index < daysBack; index += 1) {
+        const key = toKey(addDays(new Date(), -index));
+        total += Number((data.days[key] || blankDay()).waterCups) || 0;
+      }
+      return (total / daysBack).toFixed(1).replace(".0", "");
+    }
+
+    function proteinDaysThisMonth() {
+      const now = new Date();
+      const prefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-`;
+      return Object.entries(data.days).filter(([key, day]) => key.startsWith(prefix) && day.proteinDone).length;
+    }
+
+    function completeStreak() {
+      let streak = 0;
+      let cursor = new Date();
+      while (true) {
+        const key = toKey(cursor);
+        const day = data.days[key];
+        if (!day || !isCompleteDay(day)) {
+          break;
+        }
+        streak += 1;
+        cursor = addDays(cursor, -1);
+      }
+      return streak;
+    }
+
+    function renderHabits() {
+      const day = getDay();
+      els.habitList.innerHTML = "";
+      habitDefs().forEach((habit, index) => {
+        const shell = document.createElement("div");
+        const button = document.createElement("button");
+        const menu = document.createElement("div");
+        const alarm = habit.reminder || { enabled: false, time: "08:00", days: [] };
+        const complete = Boolean(day.completedHabits?.[habit.id]);
+        shell.className = "habit-shell";
+        menu.className = "habit-menu";
+        menu.innerHTML = `
+          <button class="habit-action edit-btn" type="button">Editar hábito</button>
+          <button class="habit-action alarm-btn" type="button">Configurar alarma</button>
+          <button class="habit-action delete-btn" type="button">Eliminar</button>
+        `;
+        button.className = `habit ${complete ? "done" : ""}`;
+        button.type = "button";
+        button.innerHTML = `
+          <span class="habit-art" aria-hidden="true">
+            ${iconSvg(habit.icon, "habit-icon")}
+          </span>
+          <span class="habit-copy">
+            <strong>${habit.name}</strong>
+            <small>${habit.category || "Hábito diario"}</small>
+            ${alarm.enabled ? `<span class="alarm-meta">🔔 ${alarm.time} · ${(alarm.days || []).join(" ") || "L M X J V S D"}</span>` : ""}
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="more-btn" aria-label="Más opciones">⋯</span>
+        `;
+        button.querySelector(".more-btn").addEventListener("click", (event) => {
+          event.stopPropagation();
+          document.querySelectorAll(".habit-shell").forEach((item) => {
+            if (item !== shell) item.classList.remove("menu-open");
+          });
+          shell.classList.toggle("menu-open");
+        });
+        button.addEventListener("click", (event) => {
+          if (event.target.closest(".more-btn")) {
+            return;
+          }
+          const next = !day.completedHabits[habit.id];
+          day.completedHabits[habit.id] = next;
+          day.habits[habit.name] = next;
+          data.habitCompletionTimes[todayKey] = data.habitCompletionTimes[todayKey] || {};
+          data.habitCompletionTimes[todayKey][habit.id] = next ? new Date().toISOString() : "";
+          lastMotivation = next
+            ? (motivationMessages[index] || "Un paso más. Vas muy bien.")
+            : "Sin presión. Puedes retomarlo.";
+          markPendingSync();
+          saveData();
+          render();
+        });
+        menu.querySelector(".alarm-btn").addEventListener("click", () => {
+          shell.classList.remove("menu-open");
+          openAlarmModal(habit.id);
+        });
+        menu.querySelector(".edit-btn").addEventListener("click", () => {
+          shell.classList.remove("menu-open");
+          openHabitModal(habit.id);
+        });
+        menu.querySelector(".delete-btn").addEventListener("click", () => {
+          data.habitsList = habitDefs().filter((item) => item.id !== habit.id);
+          delete day.completedHabits[habit.id];
+          markPendingSync();
+          saveData();
+          render();
+        });
+        shell.appendChild(menu);
+        shell.appendChild(button);
+        els.habitList.appendChild(shell);
+      });
+    }
+
+    function renderWater() {
+      const day = getDay();
+      const goal = waterGoalCups(day);
+      day.waterCups = Math.min(Number(day.waterCups) || 0, goal || 0);
+      const goalMl = waterGoalMl(day);
+      const takenMl = waterTakenMl(day);
+      const leftMl = Math.max(0, goalMl - takenMl);
+      const percent = goalMl ? Math.min(100, Math.round((takenMl / goalMl) * 100)) : 0;
+
+      els.waterSummary.textContent = `${day.waterCups} de ${goal} vasos`;
+      els.waterGoalMl.textContent = formatMl(goalMl);
+      els.waterTakenMl.textContent = formatMl(takenMl);
+      els.waterLeftMl.textContent = formatMl(leftMl);
+      els.waterPercent.textContent = `${percent}%`;
+      els.bottleLiquid.style.height = `${percent}%`;
+      els.modalBottleLiquid.style.height = `${percent}%`;
+      els.bottleLeft.textContent = formatMl(leftMl);
+      els.modalBottleLeft.textContent = formatMl(leftMl);
+      els.bottleTaken.textContent = `${formatMl(takenMl)} tomados`;
+      els.waterNote.textContent = `Meta: ${goal} vasos de 8 oz (${formatMl(goalMl)}).`;
+      els.cups.innerHTML = "";
+
+      for (let index = 1; index <= goal; index += 1) {
+        const cup = document.createElement("button");
+        cup.className = `cup ${index <= day.waterCups ? "filled" : ""}`;
+        cup.type = "button";
+        cup.innerHTML = `
+          <svg class="cup-svg" viewBox="0 0 56 72" aria-hidden="true">
+            <defs>
+              <clipPath id="glassClip${index}">
+                <path d="M13 9h30l-3.1 51.5A7 7 0 0 1 32.9 67h-9.8a7 7 0 0 1-7-6.5L13 9Z"/>
+              </clipPath>
+            </defs>
+            <path class="glass-body" d="M13 9h30l-3.1 51.5A7 7 0 0 1 32.9 67h-9.8a7 7 0 0 1-7-6.5L13 9Z"/>
+            <g clip-path="url(#glassClip${index})">
+              <rect class="water-fill" x="12" y="26" width="32" height="42" rx="4"/>
+              <path class="water-wave" d="M12 30c4-2.3 7.5-2.3 11.5 0s7.7 2.3 11.5 0 6.2-2.1 9 0v9H12v-9Z"/>
+              <path class="glass-shine" d="M18 14h5l-1.4 43h-4.1L18 14Z"/>
+            </g>
+            <text class="cup-number" x="28" y="48" text-anchor="middle">${index}</text>
+          </svg>
+        `;
+        cup.setAttribute("aria-label", `Vaso ${index}`);
+        cup.addEventListener("click", () => {
+          const previous = Number(day.waterCups) || 0;
+          day.waterCups = index === day.waterCups ? index - 1 : index;
+          const delta = day.waterCups - previous;
+          if (delta > 0) {
+            data.waterEntries = data.waterEntries || [];
+            data.waterEntries.push({
+              date: todayKey,
+              amount_ml: delta * mlPerCup,
+              glasses_added: delta,
+              entry_time: new Date().toISOString()
+            });
+          }
+          markPendingSync();
+          saveData();
+          render();
+        });
+        els.cups.appendChild(cup);
+      }
+    }
+
+    function renderProtein() {
+      const day = getDay();
+      const grams = proteinGoalGrams(day);
+      els.proteinWeight.value = day.proteinWeight;
+      els.proteinGoal.value = day.proteinGoal;
+      els.proteinGrams.textContent = `${grams} g`;
+      els.proteinSummary.textContent = day.proteinDone ? "Cumplido" : "Pendiente";
+      els.proteinDone.classList.toggle("done", day.proteinDone);
+      els.proteinDone.textContent = day.proteinDone ? "Proteína cumplida" : "Cumplí hoy";
+    }
+
+    function renderProgress() {
+      const day = getDay();
+      const list = habitDefs();
+      const done = list.filter((habit) => day.completedHabits?.[habit.id]).length;
+      const percent = habitPercent(day);
+      if (percent === 100 && previousHabitPercent < 100) {
+        launchConfetti();
+      }
+      previousHabitPercent = percent;
+      els.dailyPercent.textContent = `${percent}%`;
+      els.doneCount.textContent = done;
+      els.totalHabits.textContent = list.length;
+      els.habitSummary.textContent = `${done}/${list.length}`;
+      els.progressRing.style.setProperty("--p", percent);
+      els.dailyMessage.textContent = lastMotivation || (percent === 100
+        ? "Hábitos completos. Qué lujo de disciplina."
+        : percent >= 50
+          ? "Vas muy bien, sigue con el siguiente paso."
+          : "Empieza con una acción pequeña.");
+    }
+
+    function renderStats() {
+      const streak = completeStreak();
+      els.weeklyHabits.textContent = `${averageHabitPercent(7)}%`;
+      els.monthlyHabits.textContent = `${averageHabitPercent(30)}%`;
+      els.weeklyWater.textContent = averageWaterCups(7);
+      els.proteinDays.textContent = proteinDaysThisMonth();
+      els.streakDays.textContent = `${streak} ${streak === 1 ? "día" : "días"}`;
+      els.historyDays.textContent = `${Object.keys(data.days).length} días`;
+    }
+
+    function iconSvg(name, className = "") {
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${iconLibrary[name] || iconLibrary.check}</svg>`;
+    }
+
+    function renderIconPicker() {
+      els.habitIconPreview.innerHTML = iconSvg(selectedHabitIcon);
+      els.habitIconGrid.innerHTML = "";
+      Object.keys(iconLibrary).forEach((name) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `icon-choice ${name === selectedHabitIcon ? "active" : ""}`;
+        button.innerHTML = iconSvg(name);
+        button.title = name;
+        button.addEventListener("click", () => {
+          selectedHabitIcon = name;
+          renderIconPicker();
+        });
+        els.habitIconGrid.appendChild(button);
+      });
+    }
+
+    function openHabitModal(id = "") {
+      ensureHabitsData();
+      editingHabitId = id;
+      const habit = id ? habitDefs().find((item) => item.id === id) : null;
+      selectedHabitIcon = habit?.icon || "sun";
+      els.habitModalTitle.textContent = habit ? "Editar hábito" : "Nuevo hábito";
+      els.saveHabitBtn.textContent = habit ? "Guardar cambios" : "Guardar";
+      els.habitNameInput.value = habit?.name || "";
+      els.habitCategoryInput.value = habit?.category || "";
+      els.habitAlarmEnabled.checked = Boolean(habit?.reminder?.enabled);
+      els.habitAlarmTime.value = habit?.reminder?.time || "08:00";
+      renderIconPicker();
+      renderHabitDays(habit?.reminder?.days || dayLabels);
+      openModal("habitModal");
+    }
+
+    function renderHabitDays(selected = dayLabels) {
+      els.habitDays.innerHTML = "";
+      dayLabels.forEach((label) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `day-pill ${selected.includes(label) ? "active" : ""}`;
+        button.textContent = label;
+        button.addEventListener("click", () => button.classList.toggle("active"));
+        els.habitDays.appendChild(button);
+      });
+    }
+
+    function selectedHabitDays() {
+      const selected = Array.from(els.habitDays.querySelectorAll(".day-pill.active")).map((button) => button.textContent);
+      return selected.length ? selected : [...dayLabels];
+    }
+
+    function saveHabitFromModal() {
+      ensureHabitsData();
+      const name = els.habitNameInput.value.trim();
+      if (!name) {
+        els.habitNameInput.focus();
+        return;
+      }
+      const existing = editingHabitId ? habitDefs().find((item) => item.id === editingHabitId) : null;
+      const habit = existing || {
+        id: `habit-${Date.now()}`,
+        createdAt: new Date().toISOString()
+      };
+      habit.name = name;
+      habit.category = els.habitCategoryInput.value.trim() || "Hábito diario";
+      habit.icon = selectedHabitIcon;
+      habit.reminder = {
+        enabled: els.habitAlarmEnabled.checked,
+        time: els.habitAlarmTime.value || "08:00",
+        days: selectedHabitDays()
+      };
+      if (!existing) {
+        data.habitsList.push(habit);
+      }
+      markPendingSync();
+      saveData();
+      closeModal("habitModal");
+      render();
+    }
+
+    async function syncToSheets(type, payload) {
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ type, payload })
+        });
+        return response;
+      } catch (error) {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify({ type, payload })
+        });
+        return { ok: true, noCors: true };
+      }
+    }
+
+    function currentSyncPayloads() {
+      const day = getDay();
+      const list = habitDefs();
+      const goalMl = waterGoalMl(day);
+      const takenMl = waterTakenMl(day);
+      const proteinGoal = proteinGoalGrams(day);
+      const completed = list.filter((habit) => day.completedHabits?.[habit.id]);
+      const entriesForToday = (data.waterEntries || []).filter((entry) => entry.date === todayKey);
+      const payloads = [
+        {
+          type: "daily_log",
+          payload: {
+            date: todayKey,
+            user_id: USER_ID,
+            total_habits: list.length,
+            completed_habits: completed.length,
+            completion_percentage: habitPercent(day),
+            water_goal_ml: goalMl,
+            water_consumed_ml: takenMl,
+            water_glasses_goal: waterGoalCups(day),
+            water_glasses_completed: Number(day.waterCups) || 0,
+            protein_goal_g: proteinGoal,
+            protein_consumed_g: day.proteinDone ? proteinGoal : 0
+          }
+        },
+        {
+          type: "settings",
+          payload: {
+            user_id: USER_ID,
+            water_goal_ml: goalMl,
+            water_glasses_goal: waterGoalCups(day),
+            protein_goal_g: proteinGoal,
+            weight_lbs: Number(day.proteinWeight) || "",
+            updated_at: new Date().toISOString()
+          }
+        }
+      ];
+
+      list.forEach((habit) => {
+        payloads.push({
+          type: "habit",
+          payload: {
+            habit_id: habit.id,
+            user_id: USER_ID,
+            habit_name: habit.name,
+            icon: habit.icon,
+            active_days: habit.reminder?.days || dayLabels,
+            reminder_enabled: Boolean(habit.reminder?.enabled),
+            reminder_time: habit.reminder?.time || "",
+            created_at: habit.createdAt
+          }
+        });
+        payloads.push({
+          type: "habit_entry",
+          payload: {
+            date: todayKey,
+            user_id: USER_ID,
+            habit_id: habit.id,
+            habit_name: habit.name,
+            completed: Boolean(day.completedHabits?.[habit.id]),
+            completed_at: data.habitCompletionTimes?.[todayKey]?.[habit.id] || ""
+          }
+        });
+      });
+
+      if (entriesForToday.length) {
+        entriesForToday.forEach((entry) => {
+          payloads.push({ type: "water_entry", payload: { ...entry, user_id: USER_ID } });
+        });
+      } else {
+        payloads.push({
+          type: "water_entry",
+          payload: {
+            date: todayKey,
+            user_id: USER_ID,
+            amount_ml: takenMl,
+            glasses_added: Number(day.waterCups) || 0,
+            entry_time: new Date().toISOString()
+          }
+        });
+      }
+
+      return payloads;
+    }
+
+    async function syncAllToSheets(manual = false) {
+      if (!navigator.onLine && !manual) return;
+      updateSyncStatus("Pendiente de sincronizar");
+      try {
+        const payloads = currentSyncPayloads();
+        for (const item of payloads) {
+          await syncToSheets(item.type, item.payload);
+        }
+        data.pendingSync = false;
+        data.lastSyncAt = new Date().toISOString();
+        saveData();
+        updateSyncStatus("Sincronizado con Google Sheets");
+      } catch (error) {
+        data.pendingSync = true;
+        saveData();
+        updateSyncStatus("Error al sincronizar, intenta otra vez");
+      }
+    }
+
+    function launchConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      for (let index = 0; index < 46; index += 1) {
+        const piece = document.createElement("i");
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = index % 3 === 0 ? "#D1BFAE" : index % 3 === 1 ? "#F7AFAF" : "#F2C6C2";
+        piece.style.animationDelay = `${Math.random() * 0.45}s`;
+        piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+        confetti.appendChild(piece);
+      }
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 2400);
+    }
+
+    function render() {
+      renderProgress();
+      renderHabits();
+      renderWater();
+      renderProtein();
+      renderStats();
+      saveData();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).hidden = false;
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).hidden = true;
+    }
+
+    function renderWaterPresets() {
+      const day = getDay();
+      els.waterPresets.innerHTML = "";
+      [6, 7, 8, 9, 10, 11, 12].forEach((cups) => {
+        const button = document.createElement("button");
+        button.className = `preset ${cups === (Number(els.waterGoalCupsInput.value) || waterGoalCups(day)) ? "active" : ""}`;
+        button.type = "button";
+        button.textContent = `${cups} (${cups * mlPerCup} ml)`;
+        button.addEventListener("click", () => {
+          els.waterGoalCupsInput.value = cups;
+          updateWaterGoalPreview();
+          renderWaterPresets();
+        });
+        els.waterPresets.appendChild(button);
+      });
+    }
+
+    function updateWaterGoalPreview() {
+      const cups = Math.max(1, Number(els.waterGoalCupsInput.value) || 8);
+      els.waterGoalPreview.textContent = `${cups} vasos de 8 oz (${cups * mlPerCup} ml)`;
+    }
+
+    function openGoalModal() {
+      els.waterGoalCupsInput.value = waterGoalCups(getDay());
+      updateWaterGoalPreview();
+      renderWaterPresets();
+      openModal("goalModal");
+    }
+
+    function openAlarmModal(habitId) {
+      const habit = habitDefs().find((item) => item.id === habitId);
+      const alarm = habit?.reminder || { enabled: false, time: "08:00", days: [...dayLabels] };
+      activeAlarmHabit = habitId;
+      els.alarmHabitName.textContent = habit?.name || "Hábito";
+      els.alarmEnabled.checked = alarm.enabled;
+      els.alarmTime.value = alarm.time || "08:00";
+      els.alarmDays.innerHTML = "";
+      dayLabels.forEach((label) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `day-pill ${(alarm.days || dayLabels).includes(label) ? "active" : ""}`;
+        button.textContent = label;
+        button.addEventListener("click", () => button.classList.toggle("active"));
+        els.alarmDays.appendChild(button);
+      });
+      openModal("alarmModal");
+    }
+
+    function requestNotificationPermission() {
+      if (!("Notification" in window)) {
+        els.notificationNotice.textContent = "Tu alarma está guardada. Este navegador no permite notificaciones locales.";
+        return;
+      }
+      if (Notification.permission === "default") {
+        Notification.requestPermission().then(() => {
+          els.notificationNotice.textContent = "Tu alarma está guardada. Las notificaciones dependen del permiso del navegador.";
+        });
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((panel) => panel.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".habit-shell")) {
+        document.querySelectorAll(".habit-shell").forEach((item) => item.classList.remove("menu-open"));
+      }
+    });
+
+    els.addWaterBtn.addEventListener("click", () => openModal("waterModal"));
+    els.openWaterModal.addEventListener("click", () => openModal("waterModal"));
+    els.waterGoalBtn.addEventListener("click", openGoalModal);
+    els.waterGoalCupsInput.addEventListener("input", updateWaterGoalPreview);
+
+    els.confirmAddWater.addEventListener("click", () => {
+      const day = getDay();
+      const added = Number(els.waterAddAmount.value);
+      const previous = Number(day.waterCups) || 0;
+      day.waterCups = Math.min(waterGoalCups(day), previous + added);
+      const actualAdded = Math.max(0, day.waterCups - previous);
+      if (actualAdded) {
+        data.waterEntries = data.waterEntries || [];
+        data.waterEntries.push({
+          date: todayKey,
+          amount_ml: actualAdded * mlPerCup,
+          glasses_added: actualAdded,
+          entry_time: new Date().toISOString()
+        });
+      }
+      markPendingSync();
+      saveData();
+      render();
+      closeModal("waterModal");
+    });
+
+    els.saveWaterGoal.addEventListener("click", () => {
+      const day = getDay();
+      data.waterGoalCups = Math.max(1, Number(els.waterGoalCupsInput.value) || 8);
+      day.waterGoalCups = data.waterGoalCups;
+      day.waterCups = Math.min(day.waterCups || 0, data.waterGoalCups);
+      markPendingSync();
+      saveData();
+      render();
+      closeModal("goalModal");
+    });
+
+    els.saveAlarm.addEventListener("click", () => {
+      const selectedDays = Array.from(els.alarmDays.querySelectorAll(".day-pill.active")).map((button) => button.textContent);
+      const habit = habitDefs().find((item) => item.id === activeAlarmHabit);
+      if (habit) {
+        habit.reminder = {
+          enabled: els.alarmEnabled.checked,
+          time: els.alarmTime.value || "08:00",
+          days: selectedDays.length ? selectedDays : [...dayLabels]
+        };
+      }
+      data.alarms = data.alarms || {};
+      data.alarms[activeAlarmHabit] = {
+        enabled: els.alarmEnabled.checked,
+        time: els.alarmTime.value || "08:00",
+        days: selectedDays.length ? selectedDays : [...dayLabels]
+      };
+      markPendingSync();
+      saveData();
+      requestNotificationPermission();
+      render();
+      closeModal("alarmModal");
+      lastMotivation = "Tu alarma está guardada.";
+      renderProgress();
+    });
+
+    els.newHabitBtn.addEventListener("click", () => openHabitModal());
+    els.saveHabitBtn.addEventListener("click", saveHabitFromModal);
+    els.syncSheetsBtn.addEventListener("click", () => syncAllToSheets(true));
+
+    window.addEventListener("online", () => {
+      if (data.pendingSync) syncAllToSheets();
+    });
+
+    setInterval(() => {
+      if (data.pendingSync && navigator.onLine) {
+        syncAllToSheets();
+      }
+    }, 30000);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach((button) => {
+      button.addEventListener("click", () => closeModal(button.dataset.closeModal));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((modal) => {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          modal.hidden = true;
+        }
+      });
+    });
+
+    els.proteinWeight.addEventListener("input", (event) => {
+      getDay().proteinWeight = event.target.value;
+      markPendingSync();
+      saveData();
+      render();
+    });
+
+    els.proteinGoal.addEventListener("change", (event) => {
+      getDay().proteinGoal = event.target.value;
+      markPendingSync();
+      saveData();
+      render();
+    });
+
+    els.proteinDone.addEventListener("click", () => {
+      const day = getDay();
+      day.proteinDone = !day.proteinDone;
+      markPendingSync();
+      saveData();
+      render();
+    });
+
+    els.dateLabel.textContent = new Intl.DateTimeFormat("es", {
+      weekday: "short",
+      day: "numeric",
+      month: "short"
+    }).format(new Date());
+
+    render();
+    updateSyncStatus(data.pendingSync ? "Pendiente de sincronizar" : "Guardado en este dispositivo");
+    if (data.pendingSync && navigator.onLine) {
+      syncAllToSheets();
+    }
+  </script>
+</body>
+</html>
